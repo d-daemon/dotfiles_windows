@@ -1,0 +1,50 @@
+[tools]
+act = "latest"
+bat = "latest"
+chezmoi = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+node = "latest"
+"pipx:sqlfluff" = "latest"
+pnpm = "latest"
+python = "3.15"
+ripgrep = "latest"
+ruff = "latest"
+rust = "latest"
+starship = "latest"
+tlrc = "latest"
+uv = "latest"
+zoxide = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "npm", "pnpm", "rust", "python", "ruff"]
+color = true
+color_theme = "base16"
+trusted_config_paths = ["C:/Users/arman/Desktop/GitHub/dotfile/mise"]
+jobs = 4
+idiomatic_version_file_disable_files = ["node:package.json", "pnpm:package.json", "npm:package.json", "python:.python-version", "python:.python-versions", "ruff:ruff.toml", "ruff:.ruff.toml", "rust:rust-toolchain.toml"]
+# experimental = true
+
+[settings.rust]
+rustup_home = "~/.rustup"
+cargo_home = "~/.cargo"
+
+[settings.python]
+uv_venv_auto = "create|source"
+# compile = false # Download precompiled Python binaries instead of compiling from source (faster)
+
+[settings.status]
+missing_tools = "if_other_versions_installed"
+
+[settings.self_update]
+auto = true
+# show_env = false
+# show_tools = false
+
+[env]
+# `tools = true` ensures mise resolves {{ tools.python.path }} after loading [tools]
+CLOUDSDK_PYTHON = { value = "{{ tools.python.path }}/bin/python3", tools = true }
+
+# Ensure uv uses mise's managed Python by default instead of downloading duplicates
+UV_PYTHON = { value = "{{ tools.python.path }}/bin/python3", tools = true }
